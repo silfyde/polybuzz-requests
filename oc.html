@@ -89,7 +89,6 @@ async function submit(form,type,event){
     notice.className='notice show success';
     notice.textContent='✓ C’est envoyé ! Ta demande a bien été enregistrée et transmise. Merci pour ta proposition !';
     form.reset();
-    notice.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){
     console.error(err);
     notice.className='notice show error';
