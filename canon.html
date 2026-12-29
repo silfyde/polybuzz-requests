@@ -47,6 +47,8 @@ form{display:none;background:var(--panel);border:1px solid var(--line);border-ra
 <footer>Les demandes sont transmises à l'autrice du projet. Merci de ne partager que les informations nécessaires à la création du bot.</footer>
 </main>
 <script type="module">
+const SUPABASE_URL='https://zokocovmxhbfrmihrlvr.supabase.co';
+const SUPABASE_KEY='sb_publishable_rdX_xvNNXjGJsjzb2UJfDA_AtlqltIp';
 function value(data,key){return (data.get(key)||'').toString().trim()||null}
 async function submit(form,type,event){
   event.preventDefault();
