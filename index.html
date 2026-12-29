@@ -2,11 +2,12 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Propose une demande de bot PolyBuzz : personnage existant ou OC.">
+<meta name="description" content="Propose une demande de bot PolyBuzz : personnage existant ou personnage original.">
 <title>Demandes de bots — PolyBuzz</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 <style>
+
 :root{--bg:#111018;--panel:#1b1924;--panel2:#242130;--text:#f6f1f8;--muted:#b8afc2;--line:#393344;--accent:#d9a8d7;--accent2:#a9b5ed;--ok:#a8d9bf;--danger:#ffb5b5}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#33253a 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
 main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:54px 0 80px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:var(--accent);font-size:.72rem;font-weight:700}
@@ -17,124 +18,17 @@ form{display:none;background:var(--panel);border:1px solid var(--line);border-ra
 .consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0;color:var(--muted);font-size:.84rem}.consent input{width:auto;margin-top:3px;accent-color:var(--accent)}
 .submit{border:0;border-radius:12px;padding:14px 22px;background:var(--accent);color:#211625;font-weight:700;font:inherit;cursor:pointer}.submit:disabled{opacity:.55;cursor:wait}.notice{display:none;padding:14px 16px;border-radius:12px;margin-top:18px;line-height:1.5}.notice.show{display:block}.success{background:#1d332b;color:var(--ok)}.error{background:#3a2328;color:var(--danger)}footer{margin-top:30px;color:var(--muted);font-size:.78rem;text-align:center}
 @media(max-width:650px){main{padding-top:35px}.choice,.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+.choice a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;color:var(--text);text-decoration:none;transition:.2s}.choice a:hover,.choice a:focus-visible{border-color:var(--accent);background:#292333;transform:translateY(-2px);outline:none}.choice strong{display:block;font-size:1.12rem;margin:10px 0 4px}.choice span{color:var(--muted);font-size:.9rem}.choice .symbol{font-size:1.5rem}
 </style>
 </head>
 <body><main>
 <div class="eyebrow">PolyBuzz · demandes de création</div>
 <h1>Quel bot veux-tu<br>voir prendre vie ?</h1>
-<p class="intro">Choisis le formulaire qui correspond à ton idée. Plus tu donnes de détails utiles, plus je pourrai comprendre ce que tu imagines. Tu peux laisser les champs facultatifs vides.</p>
-<div class="choice" role="group" aria-label="Type de demande">
-<button type="button" id="canonChoice" class="active" aria-pressed="true"><div class="symbol">📖</div><strong>Personnage existant</strong><span>Personnage canon, version alternative ou AU.</span></button>
-<button type="button" id="ocChoice" aria-pressed="false"><div class="symbol">✦</div><strong>OC — personnage original</strong><span>Un personnage que tu as créé.</span></button>
+<p class="intro">Choisis le type de personnage pour ouvrir son formulaire dédié. Tu pourras prendre ton temps : seuls le pseudo Discord et le nom du personnage sont obligatoires.</p>
+<div class="choice" aria-label="Choisir le formulaire">
+<a href="./canon.html"><div class="symbol">📖</div><strong>Personnage existant</strong><span>Personnage canon, version alternative ou AU.</span></a>
+<a href="./oc.html"><div class="symbol">✦</div><strong>OC — personnage original</strong><span>Un personnage que tu as créé.</span></a>
 </div>
-
-<form id="canonForm" class="active">
-<div class="form-head"><h2>Personnage existant</h2><p>Décris le personnage et la version que tu souhaites retrouver dans le bot.</p></div>
-<div class="grid">
-<div class="field"><label>Ton pseudo Discord <i class="required">*</i></label><input name="discord_username" required maxlength="80" placeholder="Pseudo ou @pseudo"></div>
-<div class="field"><label>Nom du personnage <i class="required">*</i></label><input name="character_name" required maxlength="120" placeholder="Nom du personnage"></div>
-<div class="field"><label>Œuvre / univers</label><input name="source_universe" placeholder="Manga, série, jeu…"></div>
-<div class="field"><label>Version souhaitée</label><select name="version_type"><option value="">À préciser dans les détails</option><option>Canon</option><option>AU / univers alternatif</option><option>Canon divergent</option><option>Interprétation personnelle</option><option>Autre</option></select></div>
-<div class="field wide"><label>Personnalité et comportement</label><textarea name="personality" placeholder="Tempérament, nuances, réactions, contradictions, habitudes…"></textarea></div>
-<div class="field wide"><label>Façon de parler</label><textarea name="speech_style" placeholder="Vocabulaire, ton, manière de s'exprimer, tics de langage…"></textarea></div>
-<div class="field wide"><label>Relation avec le personnage joueur</label><textarea name="player_relationship" placeholder="Inconnus, amis, collègues, rivaux, couple… ou relation à construire."></textarea></div>
-<div class="field wide"><label>Contexte / scénario de départ</label><textarea name="scenario" placeholder="Où et quand commence le RP ? Que se passe-t-il ?"></textarea></div>
-<div class="field wide"><label>Dynamique souhaitée</label><textarea name="desired_dynamic" placeholder="Romance, tension, amitié, enquête, quotidien, aventure…"></textarea></div>
-<div class="field wide"><label>Ce qu'il faut respecter ou éviter</label><textarea name="boundaries" placeholder="Éléments indispensables, limites, clichés à éviter, sujets à exclure…"></textarea></div>
-<div class="field wide"><label>Références / précisions</label><textarea name="references_text" placeholder="Arc précis, période, détails de canon, liens ou références textuelles…"></textarea></div>
-<div class="field wide"><label>Autres informations</label><textarea name="extra_notes" placeholder="Tout ce qui peut aider à comprendre ta demande."></textarea></div>
-</div>
-<div class="consent"><input type="checkbox" required id="canonConsent"><label for="canonConsent">J'accepte que les informations envoyées soient conservées afin de traiter ma demande.</label></div>
-<button class="submit" type="submit">Envoyer ma demande</button><div class="notice" role="status"></div>
-</form>
-
-<form id="ocForm">
-<div class="form-head"><h2>Personnage original · OC</h2><p>Présente ton personnage comme tu le souhaites. Une fiche complète n'est pas obligatoire.</p></div>
-<div class="grid">
-<div class="field"><label>Ton pseudo Discord <i class="required">*</i></label><input name="discord_username" required maxlength="80" placeholder="Pseudo ou @pseudo"></div>
-<div class="field"><label>Nom de ton OC <i class="required">*</i></label><input name="character_name" required maxlength="120" placeholder="Nom du personnage"></div>
-<div class="field"><label>Univers / monde</label><input name="source_universe" placeholder="Univers original, fandom, époque…"></div>
-<div class="field"><label>Espèce / nature</label><input name="version_type" placeholder="Humain, démon, androïde…"></div>
-<div class="field wide"><label>Apparence</label><textarea name="character_description" placeholder="Âge apparent, silhouette, visage, vêtements, détails distinctifs…"></textarea></div>
-<div class="field wide"><label>Personnalité</label><textarea name="personality" placeholder="Qualités, défauts, contradictions, peurs, habitudes, réactions…"></textarea></div>
-<div class="field wide"><label>Histoire / passé</label><textarea name="background_story" placeholder="Origines, événements importants, motivations, situation actuelle…"></textarea></div>
-<div class="field wide"><label>Capacités / particularités</label><textarea name="abilities" placeholder="Pouvoirs, compétences, limites, faiblesses…"></textarea></div>
-<div class="field wide"><label>Façon de parler</label><textarea name="speech_style" placeholder="Ton, vocabulaire, rythme, expressions…"></textarea></div>
-<div class="field wide"><label>Relation avec le personnage joueur</label><textarea name="player_relationship" placeholder="Comment se connaissent-ils ? Quelle relation au départ ?"></textarea></div>
-<div class="field wide"><label>Contexte / scénario de départ</label><textarea name="scenario" placeholder="Lieu, situation initiale, événement qui lance le RP…"></textarea></div>
-<div class="field wide"><label>Dynamique souhaitée</label><textarea name="desired_dynamic" placeholder="Romance, rivalité, amitié, aventure, quotidien…"></textarea></div>
-<div class="field wide"><label>Libertés créatives et limites</label><textarea name="boundaries" placeholder="Ce que je peux développer librement, ce qui doit rester fidèle à ta fiche, ce qu'il faut éviter…"></textarea></div>
-<div class="field wide"><label>Références / fiche / autres détails</label><textarea name="references_text" placeholder="Décris les références ou colle ici les informations complémentaires utiles. N'envoie pas de données sensibles."></textarea></div>
-<div class="field wide"><label>Autres informations</label><textarea name="extra_notes" placeholder="Tout ce que tu souhaites ajouter."></textarea></div>
-</div>
-<div class="consent"><input type="checkbox" required id="ocConsent"><label for="ocConsent">J'accepte que les informations envoyées soient conservées afin de traiter ma demande.</label></div>
-<button class="submit" type="submit">Envoyer ma demande</button><div class="notice" role="status"></div>
-</form>
 <footer>Les demandes sont transmises à l'autrice du projet. Merci de ne partager que les informations nécessaires à la création du bot.</footer>
-</main>
-<script type="module">
-const SUPABASE_URL='https://zokocovmxhbfrmihrlvr.supabase.co';
-const SUPABASE_KEY='sb_publishable_rdX_xvNNXjGJsjzb2UJfDA_AtlqltIp';
-const canonForm=document.querySelector('#canonForm');
-const ocForm=document.querySelector('#ocForm');
-function show(type){
-  const canon=type==='canon';
-  canonForm.classList.toggle('active',canon);
-  ocForm.classList.toggle('active',!canon);
-  document.querySelector('#canonChoice').classList.toggle('active',canon);
-  document.querySelector('#ocChoice').classList.toggle('active',!canon);
-  document.querySelector('#canonChoice').setAttribute('aria-pressed',String(canon));
-  document.querySelector('#ocChoice').setAttribute('aria-pressed',String(!canon));
-}
-document.querySelector('#canonChoice').addEventListener('click',()=>show('canon'));
-document.querySelector('#ocChoice').addEventListener('click',()=>show('oc'));
-function value(data,key){return (data.get(key)||'').toString().trim()||null}
-async function submit(form,type,event){
-  event.preventDefault();
-  const button=form.querySelector('button[type=submit]');
-  const notice=form.querySelector('.notice');
-  button.disabled=true;
-  button.textContent='Envoi en cours…';
-  notice.className='notice';
-  notice.textContent='';
-  const data=new FormData(form);
-  const payload={
-    request_type:type,
-    discord_username:value(data,'discord_username'),
-    character_name:value(data,'character_name'),
-    source_universe:value(data,'source_universe'),
-    version_type:value(data,'version_type'),
-    character_description:value(data,'character_description'),
-    personality:value(data,'personality'),
-    speech_style:value(data,'speech_style'),
-    background_story:value(data,'background_story'),
-    abilities:value(data,'abilities'),
-    player_relationship:value(data,'player_relationship'),
-    scenario:value(data,'scenario'),
-    desired_dynamic:value(data,'desired_dynamic'),
-    boundaries:value(data,'boundaries'),
-    references_text:value(data,'references_text'),
-    extra_notes:value(data,'extra_notes')
-  };
-  try{
-    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
-    const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-    const {error}=await supabase.from('bot_requests').insert(payload);
-    if(error) throw error;
-    notice.className='notice show success';
-    notice.textContent='Ta demande a bien été envoyée. Merci !';
-    form.reset();
-    form.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(err){
-    console.error(err);
-    notice.className='notice show error';
-    notice.textContent="L'envoi n'a pas fonctionné. Réessaie dans quelques instants ou contacte-moi sur Discord.";
-  }finally{
-    button.disabled=false;
-    button.textContent='Envoyer ma demande';
-  }
-}
-canonForm.addEventListener('submit',e=>submit(canonForm,'canon',e));
-ocForm.addEventListener('submit',e=>submit(ocForm,'oc',e));
-</script>
-</body></html>
+</main></body></html>
