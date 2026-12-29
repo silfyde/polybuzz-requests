@@ -38,54 +38,35 @@ footer{color:#b7a9ce}
 .pill.acceptée,.pill.terminée{background:rgba(30,112,83,.26);color:#a7f2d2}.pill.refusée{background:rgba(143,43,69,.25);color:#ffc1d0}.pill.en_attente{background:rgba(148,103,25,.25);color:#ffe0a2}
 @media(max-width:650px){main{padding-top:18px}.brandbar{align-items:flex-start;flex-direction:column;margin-bottom:24px}.brand-nav{justify-content:flex-start}.brand-nav a{padding:7px 9px;font-size:.78rem}body:after{inset:5px}}
 
-/* Illustrated Drisnel's Univers artwork */
-body{background:#07091e url('./assets/cosmic-bg.svg') center center/cover fixed no-repeat!important}
-body:before{opacity:.12;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1px 1px at 78% 12%,#f8c76f 45%,transparent 60%),radial-gradient(2px 2px at 88% 62%,#b58aff 45%,transparent 60%)}
-body:after{border:1px solid rgba(246,190,92,.42);box-shadow:inset 0 0 45px rgba(106,53,183,.2),0 0 25px rgba(246,190,92,.08)}
-main{isolation:isolate}
-.brandbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:rgba(246,190,92,.62)}
-form,.panel,.choice a,.choice button{backdrop-filter:blur(13px);-webkit-backdrop-filter:blur(13px)}
-form,.panel{border-color:rgba(246,190,92,.56);box-shadow:0 18px 55px rgba(0,0,0,.4),inset 0 0 35px rgba(122,79,255,.13)}
-form:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;background:linear-gradient(125deg,transparent 0 15%,rgba(180,126,255,.06) 34%,transparent 55%),radial-gradient(ellipse at 50% 0,rgba(169,107,255,.16),transparent 58%)}
-.form-head,form .grid,form .consent,form .submit,form .notice{position:relative;z-index:1}
-.choice a:before,.choice button:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 0,rgba(165,99,255,.22),transparent 62%)}
-@media(max-width:650px){body{background-position:center top;background-attachment:scroll!important}body:after{border-radius:10px}}
 
-/* Mobile-first refinements */
-.brandbar{padding:12px 14px;gap:12px}
-.brandbar>a{min-width:0}
-.brand-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.brand-nav a{text-align:center;padding:9px 5px;font-size:.82rem;white-space:nowrap;border:1px solid rgba(246,190,92,.2);background:rgba(20,14,48,.42)}
-main{width:min(100% - 28px,920px);padding-top:22px}
-.intro{max-width:100%}
-h1{font-size:clamp(2rem,8vw,3.8rem);line-height:1.08;overflow-wrap:normal;word-break:normal}
-.choice{gap:12px}
+/* Refined celestial artwork: no orbit crosses the content */
+body{background:#05081d url('./assets/drisnel-nebula.svg') center center/cover fixed no-repeat!important}
+body:before{opacity:.5;background-image:radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),radial-gradient(1.5px 1.5px at 78% 12%,#f8c76f 45%,transparent 60%),radial-gradient(2px 2px at 88% 62%,#b58aff 45%,transparent 60%),radial-gradient(1.5px 1.5px at 32% 78%,#fff 45%,transparent 60%);background-size:230px 210px,270px 260px,310px 280px,290px 240px}
+body:after{inset:12px;border:1px solid rgba(246,190,92,.75);border-radius:14px;box-shadow:inset 0 0 35px rgba(106,53,183,.2),0 0 20px rgba(246,190,92,.12)}
+main{isolation:isolate}
+.brandbar{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(246,190,92,.72);box-shadow:0 10px 38px rgba(0,0,0,.4),inset 0 0 22px rgba(145,90,255,.16)}
+form,.panel,.choice button,.stat,.request{position:relative;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:linear-gradient(145deg,rgba(13,10,42,.91),rgba(8,10,34,.88));border:1px solid rgba(246,190,92,.68);box-shadow:0 16px 48px rgba(0,0,0,.42),inset 0 0 28px rgba(122,79,255,.14)}
+form:before,.panel:before{content:"";position:absolute;inset:6px;border:1px solid rgba(246,190,92,.3);border-radius:12px;pointer-events:none;z-index:0}
+form:after,.panel:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.7;background:radial-gradient(circle at 0 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 0,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 0 100%,rgba(255,208,112,.25) 0 2px,transparent 3px),radial-gradient(circle at 100% 100%,rgba(255,208,112,.25) 0 2px,transparent 3px)}
+form>* ,.panel>*{position:relative;z-index:1}
+input,select,textarea{background:rgba(16,13,48,.94)!important;border-color:rgba(180,143,232,.48)!important}
+input:focus,select:focus,textarea:focus{border-color:#e2baff!important;box-shadow:0 0 0 3px rgba(122,79,255,.2),0 0 14px rgba(166,104,255,.18)}
+.choice button{overflow:hidden}
+.choice button:hover,.choice button.active{border-color:#ffe0a0;box-shadow:0 0 24px rgba(147,86,255,.3),inset 0 0 24px rgba(246,190,92,.1)}
+button,.submit,.primary{background:linear-gradient(110deg,#7937ed,#a34cff 48%,#e0a4ff);border:1px solid rgba(255,224,171,.86);color:#fff7ff;text-shadow:0 1px 2px rgba(24,7,48,.4);box-shadow:0 0 18px rgba(137,82,255,.32),inset 0 1px rgba(255,255,255,.28)}
+h1{ text-shadow:0 0 22px rgba(183,125,255,.36),0 2px 0 #5c347d}
 @media(max-width:650px){
- main{width:calc(100% - 28px);padding:16px 0 42px}
- .brandbar{margin:0 0 28px;border-radius:14px}
- .brand-name{font-size:1.2rem}
- .brand-nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
- .brand-nav a{font-size:.76rem;padding:9px 2px}
- h1{font-size:clamp(2rem,8.2vw,2.55rem);line-height:1.12;margin:12px 0 16px;letter-spacing:0}
- h2{font-size:1.55rem}
- p{font-size:1rem;line-height:1.58}
- .intro{margin-bottom:22px}
- .choice{grid-template-columns:1fr;gap:12px;margin:22px 0}
- .choice button{padding:18px;border-radius:15px}
- form{padding:18px 15px;border-radius:17px;margin-top:16px}
- .form-head{margin-bottom:20px}
- .form-head h2{font-size:1.55rem}
+ body{background:#05081d url('./assets/drisnel-nebula-mobile.svg') center top/100% auto repeat-y!important;background-attachment:scroll!important}
+ body:before{opacity:.42}
+ body:after{inset:5px;border-radius:10px}
+ main{width:calc(100% - 28px);padding:14px 0 42px}
+ .brandbar{padding:12px 12px;gap:10px;margin-bottom:24px}
+ .brand-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ .brand-nav a{font-size:clamp(.68rem,2.7vw,.78rem);padding:9px 2px;white-space:normal;line-height:1.2}
+ h1{font-size:clamp(1.9rem,8vw,2.5rem);line-height:1.12;letter-spacing:0}
+ .choice{grid-template-columns:1fr}
+ form{padding:18px 15px}
  .grid{grid-template-columns:1fr;gap:15px}
  .wide{grid-column:auto}
- input,select,textarea{font-size:16px!important;padding:13px 12px}
- .submit,button{min-height:44px}
- body{background-position:center top;background-size:auto 100vh;background-attachment:scroll!important}
- body:after{inset:5px;border-radius:10px}
  .panel{padding:16px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
- .layout{grid-template-columns:minmax(0,1fr)}
- .list{max-height:34vh}
- .answers{grid-template-columns:1fr}
- .answer.wide{grid-column:auto}
 }
-@media(max-width:360px){.brand-nav a{font-size:.7rem}.brand-name{font-size:1.08rem}h1{font-size:1.9rem}}
