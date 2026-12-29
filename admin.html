@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Administration — PolyBuzz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#111018;--panel:#1b1924;--panel2:#242130;--text:#f6f1f8;--muted:#b8afc2;--line:#393344;--accent:#d9a8d7;--ok:#a8d9bf;--warn:#f0d39a;--danger:#ffb5b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#33253a 0,transparent 38%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+main{width:min(1180px,calc(100% - 28px));margin:auto;padding:34px 0 70px}h1,h2,h3{font-family:'Playfair Display',serif}h1{font-size:clamp(2rem,5vw,3.2rem);margin:8px 0}.eyebrow{color:var(--accent);font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}p{color:var(--muted);line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}.login{max-width:480px;margin:9vh auto}.field{display:flex;flex-direction:column;gap:8px;margin:16px 0}label{font-weight:600;font-size:.9rem}input,select{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:10px;color:var(--text);font:inherit;padding:12px}button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:11px 15px;font-weight:700}.primary{background:var(--accent);color:#211625}.subtle{background:var(--panel2);color:var(--text);border:1px solid var(--line)}.danger{background:#482a32;color:var(--danger)}button:disabled{opacity:.55;cursor:wait}.notice{padding:12px 14px;border-radius:10px;background:var(--panel2);color:var(--muted);margin-top:14px;display:none}.notice.show{display:block}.notice.error{color:var(--danger)}.notice.success{color:var(--ok)}
+.hidden{display:none!important}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.stat{background:var(--panel2);border-radius:12px;padding:14px}.stat b{display:block;font-size:1.55rem}.stat span{color:var(--muted);font-size:.82rem}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}.filter{background:var(--panel2);color:var(--muted);border:1px solid var(--line)}.filter.active{color:var(--text);border-color:var(--accent)}
+.layout{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.5fr);gap:16px;align-items:start}.list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow:auto}.request{width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--line);padding:14px}.request.active{border-color:var(--accent)}.request strong{display:block;margin-bottom:5px}.meta{color:var(--muted);font-size:.8rem}.pill{display:inline-block;border-radius:99px;padding:4px 8px;font-size:.72rem;background:#34303e;color:var(--muted);margin-top:8px}.pill.acceptée,.pill.terminée{background:#1d332b;color:var(--ok)}.pill.refusée{background:#3a2328;color:var(--danger)}.pill.en_attente{background:#3a3324;color:var(--warn)}
+.detail h2{margin:0 0 6px}.detail-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.answer{background:var(--panel2);padding:13px;border-radius:10px;min-width:0}.answer.wide{grid-column:1/-1}.answer small{display:block;color:var(--accent);font-weight:700;margin-bottom:6px}.answer div{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:16px}.actions select{max-width:190px}
+.empty{padding:24px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:.78rem;margin-top:28px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}.layout{grid-template-columns:1fr}.list{max-height:38vh}.answers{grid-template-columns:1fr}.answer.wide{grid-column:auto}.panel{padding:16px}}
+</style>
+</head>
+<body><main>
+<section id="loginView" class="login panel">
+<div class="eyebrow">PolyBuzz · espace privé</div><h1>Boîte de réception</h1>
+<p>Connecte-toi avec l'adresse autorisée. Tu recevras un lien de connexion par e-mail, sans mot de passe.</p>
+<form id="loginForm"><div class="field"><label for="email">Adresse e-mail</label><input id="email" type="email" autocomplete="email" required value="drisnel_fr@outlook.com"></div><button class="primary" id="loginButton" type="submit">Recevoir mon lien de connexion</button></form>
+<div id="loginNotice" class="notice" role="status"></div>
+</section>
+<section id="appView" class="hidden">
+<div class="top"><div><div class="eyebrow">PolyBuzz · administration</div><h1>Demandes reçues</h1><p id="signedInAs"></p></div><div><button class="subtle" id="refreshButton">Actualiser</button> <button class="subtle" id="logoutButton">Déconnexion</button></div></div>
+<div class="stats">
+<div class="stat"><b id="countAll">0</b><span>Total</span></div><div class="stat"><b id="countNew">0</b><span>À traiter</span></div><div class="stat"><b id="countHold">0</b><span>En attente</span></div><div class="stat"><b id="countDone">0</b><span>Terminées</span></div>
+</div>
+<div class="filters" id="filters">
+<button class="filter active" data-filter="toutes">Toutes</button><button class="filter" data-filter="reçue">Reçues</button><button class="filter" data-filter="acceptée">Acceptées</button><button class="filter" data-filter="en_attente">En attente</button><button class="filter" data-filter="en_cours">En cours</button><button class="filter" data-filter="terminée">Terminées</button><button class="filter" data-filter="refusée">Refusées</button>
+</div>
+<div class="layout"><section class="panel"><div class="top"><h2>Liste</h2><span class="meta" id="listCount"></span></div><div class="list" id="requestList"><div class="empty">Chargement…</div></div></section>
+<section class="panel detail" id="detail"><div class="empty">Sélectionne une demande pour afficher sa fiche complète.</div></section></div>
+</section>
+<footer>Accès réservé à l'administration. Les demandes restent privées.</footer>
+</main>
+<script type="module">
+import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+const SUPABASE_URL='https://zokocovmxhbfrmihrlvr.supabase.co';
+const SUPABASE_KEY='sb_publishable_rdX_xvNNXjGJsjzb2UJfDA_AtlqltIp';
+const ADMIN_EMAIL='drisnel_fr@outlook.com';
+const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+const $=id=>document.getElementById(id);
+let requests=[],selectedId=null,currentFilter='toutes';
+const labels={request_type:'Type de demande',discord_username:'Pseudo Discord',requester_name:'Nom du demandeur',character_name:'Personnage',source_universe:'Œuvre / univers',version_type:'Version / nature',character_description:'Apparence / description',personality:'Personnalité',speech_style:'Façon de parler',background_story:'Histoire / passé',abilities:'Capacités',player_relationship:'Relation avec le personnage joueur',scenario:'Scénario de départ',desired_dynamic:'Dynamique souhaitée',boundaries:'Limites et éléments à respecter',references_text:'Références',extra_notes:'Autres informations'};
+const statusLabels={reçue:'Reçue',acceptée:'Acceptée',en_attente:'En attente',en_cours:'En cours',terminée:'Terminée',refusée:'Refusée'};
+function notice(id,msg,type=''){const el=$(id);el.textContent=msg;el.className='notice show '+type}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function fmt(v){return v?new Date(v).toLocaleString('fr-FR',{dateStyle:'medium',timeStyle:'short'}):'Date inconnue'}
+function showLogin(){ $('loginView').classList.remove('hidden');$('appView').classList.add('hidden')}
+function showApp(user){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('signedInAs').textContent='Connecté en tant que '+user.email;loadRequests()}
+async function sendLogin(e){e.preventDefault();const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){notice('loginNotice',"Cette adresse n'est pas autorisée.",'error');return}
+const btn=$('loginButton');btn.disabled=true;btn.textContent='Envoi…';
+const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});
+btn.disabled=false;btn.textContent='Recevoir mon lien de connexion';
+if(error)notice('loginNotice',"Impossible d'envoyer le lien : "+error.message,'error');else notice('loginNotice',"Lien envoyé à "+email+". Ouvre le message reçu puis reviens sur cette page.",'success')}
+async function loadRequests(){const list=$('requestList');list.innerHTML='<div class="empty">Chargement…</div>';
+const {data,error}=await supabase.from('bot_requests').select('*').order('created_at',{ascending:false});
+if(error){list.innerHTML='<div class="empty">Erreur de chargement : '+escapeHtml(error.message)+'</div>';return}
+requests=data||[];renderStats();renderList();if(selectedId){const found=requests.find(r=>r.id===selectedId);if(found)renderDetail(found);else{selectedId=null;$('detail').innerHTML='<div class="empty">Cette demande n’existe plus.</div>'}}}
+function renderStats(){$('countAll').textContent=requests.length;$('countNew').textContent=requests.filter(r=>r.status==='reçue').length;$('countHold').textContent=requests.filter(r=>r.status==='en_attente').length;$('countDone').textContent=requests.filter(r=>r.status==='terminée').length}
+function renderList(){const filtered=currentFilter==='toutes'?requests:requests.filter(r=>r.status===currentFilter);$('listCount').textContent=filtered.length+' demande(s)';$('requestList').innerHTML=filtered.length?filtered.map(r=>'<button class="request '+(r.id===selectedId?'active':'')+'" data-id="'+r.id+'"><strong>'+escapeHtml(r.character_name||'Personnage sans nom')+'</strong><div class="meta">'+escapeHtml(r.request_type==='oc'?'OC':'Canon')+' · '+escapeHtml(r.discord_username||'')+'<br>'+fmt(r.created_at)+'</div><span class="pill '+escapeHtml(r.status)+'">'+escapeHtml(statusLabels[r.status]||r.status)+'</span></button>').join(''):'<div class="empty">Aucune demande dans cette catégorie.</div>';
+listEvents()}
+function listEvents(){$('requestList').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{selectedId=btn.dataset.id;const r=requests.find(x=>x.id===selectedId);renderList();if(r)renderDetail(r)}))}
+function renderDetail(r){const entries=Object.entries(labels).filter(([k])=>r[k]!==null&&r[k]!==undefined&&String(r[k]).trim()!=='');
+$('detail').innerHTML='<div class="detail-head"><div><div class="eyebrow">'+escapeHtml(r.request_type==='oc'?'Personnage original':'Personnage existant')+'</div><h2>'+escapeHtml(r.character_name)+'</h2><div class="meta">Reçue le '+fmt(r.created_at)+' · Discord : '+escapeHtml(r.discord_username||'non indiqué')+'</div></div><span class="pill '+escapeHtml(r.status)+'">'+escapeHtml(statusLabels[r.status]||r.status)+'</span></div><div class="actions"><label for="statusSelect">Statut</label><select id="statusSelect">'+Object.entries(statusLabels).map(([v,l])=>'<option value="'+v+'" '+(r.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button class="primary" id="saveStatus">Enregistrer</button><button class="danger" id="deleteRequest">Supprimer</button></div><div class="answers">'+entries.map(([k,l])=>'<div class="answer '+(['personality','speech_style','background_story','abilities','player_relationship','scenario','desired_dynamic','boundaries','references_text','extra_notes','character_description'].includes(k)?'wide':'')+'"><small>'+escapeHtml(l)+'</small><div>'+escapeHtml(r[k])+'</div></div>').join('')+'</div>';
+$('saveStatus').addEventListener('click',()=>updateStatus(r.id,$('statusSelect').value));$('deleteRequest').addEventListener('click',()=>deleteRequest(r.id))}
+async function updateStatus(id,status){const btn=$('saveStatus');btn.disabled=true;const {error}=await supabase.from('bot_requests').update({status}).eq('id',id);btn.disabled=false;if(error){alert("Impossible de modifier le statut : "+error.message);return}await loadRequests()}
+async function deleteRequest(id){if(!confirm('Supprimer définitivement cette demande ? Cette action est irréversible.'))return;const {error}=await supabase.from('bot_requests').delete().eq('id',id);if(error){alert("Impossible de supprimer : "+error.message);return}selectedId=null;$('detail').innerHTML='<div class="empty">Demande supprimée.</div>';await loadRequests()}
+$('loginForm').addEventListener('submit',sendLogin);
+$('logoutButton').addEventListener('click',async()=>{await supabase.auth.signOut();showLogin()});
+$('refreshButton').addEventListener('click',loadRequests);
+$('filters').querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{currentFilter=btn.dataset.filter;$('filters').querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b===btn));renderList()}));
+const {data:{session}}=await supabase.auth.getSession();
+if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL)showApp(session.user);else showLogin();
+supabase.auth.onAuthStateChange((_event,session)=>{if(session?.user?.email?.toLowerCase()===ADMIN_EMAIL)showApp(session.user);else if(!session)showLogin()});
+</script>
+</body></html>
