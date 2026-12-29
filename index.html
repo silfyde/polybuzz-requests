@@ -73,15 +73,68 @@ form{display:none;background:var(--panel);border:1px solid var(--line);border-ra
 <footer>Les demandes sont transmises à l'autrice du projet. Merci de ne partager que les informations nécessaires à la création du bot.</footer>
 </main>
 <script type="module">
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
-const supabase = createClient('https://frgnsbfxeqsylsenhzju.supabase.co','sb_publishable_e5zRSp6uFV5lsZ9Ytn52Gg_VYCI-5Q4');
-const canonForm=document.querySelector('#canonForm'), ocForm=document.querySelector('#ocForm');
-function show(type){const canon=type==='canon';canonForm.classList.toggle('active',canon);ocForm.classList.toggle('active',!canon);document.querySelector('#canonChoice').classList.toggle('active',canon);document.querySelector('#ocChoice').classList.toggle('active',!canon);document.querySelector('#canonChoice').setAttribute('aria-pressed',String(canon));document.querySelector('#ocChoice').setAttribute('aria-pressed',String(!canon));}
-document.querySelector('#canonChoice').addEventListener('click',()=>show('canon'));document.querySelector('#ocChoice').addEventListener('click',()=>show('oc'));
+const SUPABASE_URL='https://frgnsbfxeqsylsenhzju.supabase.co';
+const SUPABASE_KEY='sb_publishable_e5zRSp6uFV5lsZ9Ytn52Gg_VYCI-5Q4';
+const canonForm=document.querySelector('#canonForm');
+const ocForm=document.querySelector('#ocForm');
+function show(type){
+  const canon=type==='canon';
+  canonForm.classList.toggle('active',canon);
+  ocForm.classList.toggle('active',!canon);
+  document.querySelector('#canonChoice').classList.toggle('active',canon);
+  document.querySelector('#ocChoice').classList.toggle('active',!canon);
+  document.querySelector('#canonChoice').setAttribute('aria-pressed',String(canon));
+  document.querySelector('#ocChoice').setAttribute('aria-pressed',String(!canon));
+}
+document.querySelector('#canonChoice').addEventListener('click',()=>show('canon'));
+document.querySelector('#ocChoice').addEventListener('click',()=>show('oc'));
 function value(data,key){return (data.get(key)||'').toString().trim()||null}
-async function submit(form,type,event){event.preventDefault();const button=form.querySelector('button[type=submit]'),notice=form.querySelector('.notice');button.disabled=true;button.textContent='Envoi en cours…';notice.className='notice';notice.textContent='';
-const data=new FormData(form);const payload={request_type:type,discord_username:value(data,'discord_username'),character_name:value(data,'character_name'),source_universe:value(data,'source_universe'),version_type:value(data,'version_type'),character_description:value(data,'character_description'),personality:value(data,'personality'),speech_style:value(data,'speech_style'),background_story:value(data,'background_story'),abilities:value(data,'abilities'),player_relationship:value(data,'player_relationship'),scenario:value(data,'scenario'),desired_dynamic:value(data,'desired_dynamic'),boundaries:value(data,'boundaries'),references_text:value(data,'references_text'),extra_notes:value(data,'extra_notes')};
-try{const {error}=await supabase.from('bot_requests').insert(payload);if(error)throw error;notice.className='notice show success';notice.textContent='Ta demande a bien été envoyée. Merci !';form.reset();form.scrollIntoView({behavior:'smooth',block:'start'});catch(err){console.error(err);notice.className='notice show error';notice.textContent="L'envoi n'a pas fonctionné. Réessaie dans quelques instants ou contacte-moi sur Discord.";}finally{button.disabled=false;button.textContent='Envoyer ma demande';}}
-canonForm.addEventListener('submit',e=>submit(canonForm,'canon',e));ocForm.addEventListener('submit',e=>submit(ocForm,'oc',e));
+async function submit(form,type,event){
+  event.preventDefault();
+  const button=form.querySelector('button[type=submit]');
+  const notice=form.querySelector('.notice');
+  button.disabled=true;
+  button.textContent='Envoi en cours…';
+  notice.className='notice';
+  notice.textContent='';
+  const data=new FormData(form);
+  const payload={
+    request_type:type,
+    discord_username:value(data,'discord_username'),
+    character_name:value(data,'character_name'),
+    source_universe:value(data,'source_universe'),
+    version_type:value(data,'version_type'),
+    character_description:value(data,'character_description'),
+    personality:value(data,'personality'),
+    speech_style:value(data,'speech_style'),
+    background_story:value(data,'background_story'),
+    abilities:value(data,'abilities'),
+    player_relationship:value(data,'player_relationship'),
+    scenario:value(data,'scenario'),
+    desired_dynamic:value(data,'desired_dynamic'),
+    boundaries:value(data,'boundaries'),
+    references_text:value(data,'references_text'),
+    extra_notes:value(data,'extra_notes')
+  };
+  try{
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+    const {error}=await supabase.from('bot_requests').insert(payload);
+    if(error) throw error;
+    notice.className='notice show success';
+    notice.textContent='Ta demande a bien été envoyée. Merci !';
+    form.reset();
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    console.error(err);
+    notice.className='notice show error';
+    notice.textContent="L'envoi n'a pas fonctionné. Réessaie dans quelques instants ou contacte-moi sur Discord.";
+  }finally{
+    button.disabled=false;
+    button.textContent='Envoyer ma demande';
+  }
+}
+canonForm.addEventListener('submit',e=>submit(canonForm,'canon',e));
+ocForm.addEventListener('submit',e=>submit(ocForm,'oc',e));
 </script>
 </body></html>
