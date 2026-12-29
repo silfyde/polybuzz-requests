@@ -87,9 +87,9 @@ async function submit(form,type,event){
     const {error}=await supabase.from('bot_requests').insert(payload);
     if(error) throw error;
     notice.className='notice show success';
-    notice.textContent='Ta demande a bien été envoyée. Merci !';
+    notice.textContent='✓ C’est envoyé ! Ta demande a bien été enregistrée et transmise. Merci pour ta proposition !';
     form.reset();
-    form.scrollIntoView({behavior:'smooth',block:'start'});
+    notice.scrollIntoView({behavior:'smooth',block:'center'});
   }catch(err){
     console.error(err);
     notice.className='notice show error';
