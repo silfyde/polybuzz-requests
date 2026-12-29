@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Demande de bot PolyBuzz pour un personnage existant.">
+<title>Personnage existant — Demandes PolyBuzz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#111018;--panel:#1b1924;--panel2:#242130;--text:#f6f1f8;--muted:#b8afc2;--line:#393344;--accent:#d9a8d7;--accent2:#a9b5ed;--ok:#a8d9bf;--danger:#ffb5b5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% 0%,#33253a 0,transparent 42%),var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;min-height:100vh}
+main{width:min(920px,calc(100% - 32px));margin:0 auto;padding:54px 0 80px}.eyebrow{text-transform:uppercase;letter-spacing:.2em;color:var(--accent);font-size:.72rem;font-weight:700}
+h1,h2{font-family:'Playfair Display',serif}h1{font-size:clamp(2.5rem,7vw,4.7rem);line-height:1.04;margin:14px 0}p{color:var(--muted);line-height:1.65}.intro{max-width:650px;margin-bottom:32px}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}.choice button{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;text-align:left;color:var(--text);cursor:pointer;transition:.2s}.choice button:hover,.choice button.active{border-color:var(--accent);background:#292333;transform:translateY(-2px)}.choice strong{display:block;font-size:1.12rem;margin:10px 0 4px}.choice span{color:var(--muted);font-size:.9rem}.symbol{font-size:1.5rem}
+form{display:none;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);margin-top:20px}form.active{display:block}.form-head{margin-bottom:26px}.form-head h2{font-size:2rem;margin:0 0 6px}.form-head p{margin:0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{display:flex;flex-direction:column;gap:8px}.wide{grid-column:1/-1}label{font-weight:600;font-size:.9rem}small,.hint{color:var(--muted);font-size:.78rem;font-weight:400}input,select,textarea{width:100%;border:1px solid var(--line);background:var(--panel2);border-radius:11px;color:var(--text);font:inherit;padding:13px 14px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--accent)}textarea{min-height:112px;resize:vertical}select{color-scheme:dark}.required{color:var(--accent)}
+.consent{display:flex;gap:10px;align-items:flex-start;margin:22px 0;color:var(--muted);font-size:.84rem}.consent input{width:auto;margin-top:3px;accent-color:var(--accent)}
+.submit{border:0;border-radius:12px;padding:14px 22px;background:var(--accent);color:#211625;font-weight:700;font:inherit;cursor:pointer}.submit:disabled{opacity:.55;cursor:wait}.notice{display:none;padding:14px 16px;border-radius:12px;margin-top:18px;line-height:1.5}.notice.show{display:block}.success{background:#1d332b;color:var(--ok)}.error{background:#3a2328;color:var(--danger)}footer{margin-top:30px;color:var(--muted);font-size:.78rem;text-align:center}
+@media(max-width:650px){main{padding-top:35px}.choice,.grid{grid-template-columns:1fr}.wide{grid-column:auto}}
+
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;margin-bottom:26px}.back:hover{text-decoration:underline}
+</style>
+</head>
+<body><main>
+<a class="back" href="./">← Retour au choix du formulaire</a>
+<div class="eyebrow">PolyBuzz · demandes de création</div>
+<form id="requestForm">
+<div class="form-head"><h2>Personnage existant</h2><p>Décris le personnage et la version que tu souhaites retrouver dans le bot.</p></div>
+<div class="grid">
+<div class="field"><label>Ton pseudo Discord <i class="required">*</i></label><input name="discord_username" required maxlength="80" placeholder="Pseudo ou @pseudo"></div>
+<div class="field"><label>Nom du personnage <i class="required">*</i></label><input name="character_name" required maxlength="120" placeholder="Nom du personnage"></div>
+<div class="field"><label>Œuvre / univers</label><input name="source_universe" placeholder="Manga, série, jeu…"></div>
+<div class="field"><label>Version souhaitée</label><select name="version_type"><option value="">À préciser dans les détails</option><option>Canon</option><option>AU / univers alternatif</option><option>Canon divergent</option><option>Interprétation personnelle</option><option>Autre</option></select></div>
+<div class="field wide"><label>Personnalité et comportement</label><textarea name="personality" placeholder="Tempérament, nuances, réactions, contradictions, habitudes…"></textarea></div>
+<div class="field wide"><label>Façon de parler</label><textarea name="speech_style" placeholder="Vocabulaire, ton, manière de s'exprimer, tics de langage…"></textarea></div>
+<div class="field wide"><label>Relation avec le personnage joueur</label><textarea name="player_relationship" placeholder="Inconnus, amis, collègues, rivaux, couple… ou relation à construire."></textarea></div>
+<div class="field wide"><label>Contexte / scénario de départ</label><textarea name="scenario" placeholder="Où et quand commence le RP ? Que se passe-t-il ?"></textarea></div>
+<div class="field wide"><label>Dynamique souhaitée</label><textarea name="desired_dynamic" placeholder="Romance, tension, amitié, enquête, quotidien, aventure…"></textarea></div>
+<div class="field wide"><label>Ce qu'il faut respecter ou éviter</label><textarea name="boundaries" placeholder="Éléments indispensables, limites, clichés à éviter, sujets à exclure…"></textarea></div>
+<div class="field wide"><label>Références / précisions</label><textarea name="references_text" placeholder="Arc précis, période, détails de canon, liens ou références textuelles…"></textarea></div>
+<div class="field wide"><label>Autres informations</label><textarea name="extra_notes" placeholder="Tout ce qui peut aider à comprendre ta demande."></textarea></div>
+</div>
+<div class="consent"><input type="checkbox" required id="canonConsent"><label for="canonConsent">J'accepte que les informations envoyées soient conservées afin de traiter ma demande.</label></div>
+<button class="submit" type="submit">Envoyer ma demande</button><div class="notice" role="status"></div>
+</form>
+<footer>Les demandes sont transmises à l'autrice du projet. Merci de ne partager que les informations nécessaires à la création du bot.</footer>
+</main>
+<script type="module">
+function value(data,key){return (data.get(key)||'').toString().trim()||null}
+async function submit(form,type,event){
+  event.preventDefault();
+  const button=form.querySelector('button[type=submit]');
+  const notice=form.querySelector('.notice');
+  button.disabled=true;
+  button.textContent='Envoi en cours…';
+  notice.className='notice';
+  notice.textContent='';
+  const data=new FormData(form);
+  const payload={
+    request_type:type,
+    discord_username:value(data,'discord_username'),
+    character_name:value(data,'character_name'),
+    source_universe:value(data,'source_universe'),
+    version_type:value(data,'version_type'),
+    character_description:value(data,'character_description'),
+    personality:value(data,'personality'),
+    speech_style:value(data,'speech_style'),
+    background_story:value(data,'background_story'),
+    abilities:value(data,'abilities'),
+    player_relationship:value(data,'player_relationship'),
+    scenario:value(data,'scenario'),
+    desired_dynamic:value(data,'desired_dynamic'),
+    boundaries:value(data,'boundaries'),
+    references_text:value(data,'references_text'),
+    extra_notes:value(data,'extra_notes')
+  };
+  try{
+    const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm');
+    const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
+    const {error}=await supabase.from('bot_requests').insert(payload);
+    if(error) throw error;
+    notice.className='notice show success';
+    notice.textContent='Ta demande a bien été envoyée. Merci !';
+    form.reset();
+    form.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    console.error(err);
+    notice.className='notice show error';
+    notice.textContent="L'envoi n'a pas fonctionné. Réessaie dans quelques instants ou contacte-moi sur Discord.";
+  }finally{
+    button.disabled=false;
+    button.textContent='Envoyer ma demande';
+  }
+}
+const form=document.querySelector('#requestForm');
+form.addEventListener('submit',e=>submit(form,'canon',e));
+
+</script>
+</body></html>
