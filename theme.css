@@ -70,3 +70,47 @@ h1{ text-shadow:0 0 22px rgba(183,125,255,.36),0 2px 0 #5c347d}
  .wide{grid-column:auto}
  .panel{padding:16px}
 }
+
+/* Drisnel's Univers — nebula gradient edition */
+body{
+ background-color:#05051b!important;
+ background-image:
+  radial-gradient(ellipse 42% 34% at 0% 8%,rgba(180,45,255,.82),transparent 74%),
+  radial-gradient(ellipse 38% 30% at 100% 20%,rgba(27,92,255,.76),transparent 72%),
+  radial-gradient(ellipse 48% 34% at 100% 86%,rgba(193,35,245,.72),transparent 75%),
+  radial-gradient(ellipse 40% 32% at 0% 78%,rgba(18,107,224,.68),transparent 74%),
+  radial-gradient(ellipse 55% 40% at 50% 48%,rgba(54,22,121,.58),transparent 80%),
+  linear-gradient(145deg,#05051b 0%,#10103a 28%,#080b2b 57%,#16072d 82%,#05051b 100%)!important;
+ background-attachment:fixed!important;
+ background-size:cover!important;
+}
+body:before{
+ opacity:.52!important;
+ background-image:
+  radial-gradient(2px 2px at 12% 18%,#fff 45%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 78% 12%,#f8c76f 45%,transparent 60%),
+  radial-gradient(2px 2px at 88% 62%,#d7a1ff 45%,transparent 60%),
+  radial-gradient(1.5px 1.5px at 32% 78%,#fff 45%,transparent 60%),
+  radial-gradient(1px 1px at 60% 42%,#9bdcff 45%,transparent 60%)!important;
+ background-size:230px 210px,270px 260px,310px 280px,290px 240px,330px 280px!important;
+}
+body:after{border:1.5px solid rgba(246,190,92,.82)!important;box-shadow:inset 0 0 45px rgba(106,53,183,.2),0 0 22px rgba(246,190,92,.18)!important}
+.brandbar{border:1px solid rgba(246,190,92,.82)!important}
+.brand-nav a{
+ border:1px solid rgba(246,190,92,.62)!important;
+ border-radius:999px!important;
+ background:linear-gradient(135deg,rgba(65,30,116,.55),rgba(12,13,48,.76))!important;
+ box-shadow:inset 0 0 14px rgba(163,92,255,.14),0 0 10px rgba(246,190,92,.08);
+ padding:10px 15px!important;
+ transition:background .2s,border-color .2s,box-shadow .2s,transform .2s;
+}
+.brand-nav a:hover,.brand-nav a:focus-visible{
+ border-color:#ffe0a0!important;
+ background:linear-gradient(135deg,rgba(127,55,205,.7),rgba(30,18,77,.9))!important;
+ box-shadow:0 0 18px rgba(164,90,255,.35),inset 0 0 12px rgba(255,215,140,.12);
+}
+@media(max-width:650px){
+ body{background-attachment:fixed!important;background-size:auto 100vh!important}
+ .brand-nav{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .brand-nav a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:42px;padding:8px 4px!important;font-size:clamp(.66rem,2.7vw,.78rem)!important}
+}
