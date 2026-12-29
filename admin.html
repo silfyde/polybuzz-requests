@@ -56,7 +56,7 @@ function showLogin(){ $('loginView').classList.remove('hidden');$('appView').cla
 function showApp(user){$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('signedInAs').textContent='Connecté en tant que '+user.email;loadRequests()}
 async function sendLogin(e){e.preventDefault();const email=$('email').value.trim().toLowerCase();if(email!==ADMIN_EMAIL){notice('loginNotice',"Cette adresse n'est pas autorisée.",'error');return}
 const btn=$('loginButton');btn.disabled=true;btn.textContent='Envoi…';
-const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:location.href.split('#')[0]}});
+const {error}=await supabase.auth.signInWithOtp({email,options:{emailRedirectTo:'https://silfyde.github.io/polybuzz-requests/admin.html'}});
 btn.disabled=false;btn.textContent='Recevoir mon lien de connexion';
 if(error)notice('loginNotice',"Impossible d'envoyer le lien : "+error.message,'error');else notice('loginNotice',"Lien envoyé à "+email+". Ouvre le message reçu puis reviens sur cette page.",'success')}
 async function loadRequests(){const list=$('requestList');list.innerHTML='<div class="empty">Chargement…</div>';
