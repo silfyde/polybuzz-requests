@@ -42,6 +42,7 @@ main{width:min(1180px,calc(100% - 28px));margin:auto;padding:34px 0 70px}h1,h2,h
 </main>
 <script type="module">
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+import {renderPreview} from './preview-admin.js';
 const SUPABASE_URL='https://zokocovmxhbfrmihrlvr.supabase.co';
 const SUPABASE_KEY='sb_publishable_rdX_xvNNXjGJsjzb2UJfDA_AtlqltIp';
 const ADMIN_EMAIL='drisnel_fr@outlook.com';
@@ -70,7 +71,7 @@ listEvents()}
 function listEvents(){$('requestList').querySelectorAll('[data-id]').forEach(btn=>btn.addEventListener('click',()=>{selectedId=btn.dataset.id;const r=requests.find(x=>x.id===selectedId);renderList();if(r)renderDetail(r)}))}
 function renderDetail(r){const entries=Object.entries(labels).filter(([k])=>r[k]!==null&&r[k]!==undefined&&String(r[k]).trim()!=='');
 $('detail').innerHTML='<div class="detail-head"><div><div class="eyebrow">'+escapeHtml(r.request_type==='oc'?'Personnage original':'Personnage existant')+'</div><h2>'+escapeHtml(r.character_name)+'</h2><div class="meta">Reçue le '+fmt(r.created_at)+' · Discord : '+escapeHtml(r.discord_username||'non indiqué')+'</div></div><span class="pill '+escapeHtml(r.status)+'">'+escapeHtml(statusLabels[r.status]||r.status)+'</span></div><div class="actions"><label for="statusSelect">Statut</label><select id="statusSelect">'+Object.entries(statusLabels).map(([v,l])=>'<option value="'+v+'" '+(r.status===v?'selected':'')+'>'+l+'</option>').join('')+'</select><button class="primary" id="saveStatus">Enregistrer</button><button class="danger" id="deleteRequest">Supprimer</button></div><div class="answers">'+entries.map(([k,l])=>'<div class="answer '+(['personality','speech_style','background_story','abilities','player_relationship','scenario','desired_dynamic','boundaries','references_text','extra_notes','character_description'].includes(k)?'wide':'')+'"><small>'+escapeHtml(l)+'</small><div>'+escapeHtml(r[k])+'</div></div>').join('')+'</div>';
-$('saveStatus').addEventListener('click',()=>updateStatus(r.id,$('statusSelect').value));$('deleteRequest').addEventListener('click',()=>deleteRequest(r.id))}
+$('saveStatus').addEventListener('click',()=>updateStatus(r.id,$('statusSelect').value));$('deleteRequest').addEventListener('click',()=>deleteRequest(r.id));renderPreview($('detail'),supabase,r)}
 async function updateStatus(id,status){const btn=$('saveStatus');btn.disabled=true;const {error}=await supabase.from('bot_requests').update({status}).eq('id',id);btn.disabled=false;if(error){alert("Impossible de modifier le statut : "+error.message);return}await loadRequests()}
 async function deleteRequest(id){if(!confirm('Supprimer définitivement cette demande ? Cette action est irréversible.'))return;const {error}=await supabase.from('bot_requests').delete().eq('id',id);if(error){alert("Impossible de supprimer : "+error.message);return}selectedId=null;$('detail').innerHTML='<div class="empty">Demande supprimée.</div>';await loadRequests()}
 $('loginForm').addEventListener('submit',sendLogin);
